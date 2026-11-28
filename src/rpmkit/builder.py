@@ -66,7 +66,6 @@ class Builder:
           ["rpmbuild"]
           + self._rpm_build_command_macro_definitions
           + [
-            "--quiet",
             "-ba",
             str(self.spec),
           ],
