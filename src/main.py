@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from action import action, logger
-from rpmkit import signer
+from rpmkit.signer import Signer
 from rpmkit.spec import Specfile
 
 if __name__ == "__main__":
@@ -26,13 +26,8 @@ if __name__ == "__main__":
       outputs.rpm_directory, outputs.source_rpm_directory = spec.build()
 
     if inputs.GPG_SIGN_KEY is not None:
+      signer = Signer(inputs.GPG_SIGN_KEY, inputs.GPG_KEY_PASSPHRASE)
       with logger.LogGroup("Signing rpms"):
-        signer.sign_packages(
-          inputs.GPG_SIGN_KEY, inputs.GPG_KEY_PASSPHRASE, outputs.rpm_directory
-        )
+        signer.sign_packages(outputs.rpm_directory)
       with logger.LogGroup("Singing source rpms"):
-        signer.sign_packages(
-          inputs.GPG_SIGN_KEY,
-          inputs.GPG_KEY_PASSPHRASE,
-          outputs.source_rpm_directory,
-        )
+        signer.sign_packages(outputs.source_rpm_directory)

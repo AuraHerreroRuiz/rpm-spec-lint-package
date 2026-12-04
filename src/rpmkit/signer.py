@@ -3,6 +3,7 @@ import glob
 from pathlib import Path
 
 import gnupg
+from gnupg import GPG
 
 from action import logger
 from action.errors import ActionRuntimeError
@@ -10,41 +11,35 @@ from action.message_parameters import MessageParameters
 from process import ProcessStdStreamLogger
 
 
-def sign_packages(
-  signing_key: str, key_passphrase: str | None, rpm_directory: Path
-):
+class Signer:
+  def __init__(self, signing_key: str, key_passphrase: str | None) -> None:
+    with logger.LogGroup("Importing signing key"):
+      try:
+        self.gpg: GPG = gnupg.GPG()
+        import_result: gnupg.ImportResult = self.gpg.import_keys(
+          signing_key, extra_args=None, passphrase=key_passphrase
+        )
+        print(f"Imported fingerprints: {import_result.fingerprints}")
+        self.key_id: str = import_result.fingerprints[0]
+        self.key_passphrase: str | None = key_passphrase
+      except Exception as e:
+        raise ImportSigningKeyError(e)
 
-  asyncio.run(
-    _add_signatures(
-      _import_key(signing_key, key_passphrase), rpm_directory, key_passphrase
-    )
-  )
+  def sign_packages(self, rpm_directory: Path):
+    asyncio.run(self._add_signatures(rpm_directory))
 
-
-def _import_key(input_key: str, passphrase: str | None) -> str:
-  with logger.LogGroup("Importing signing key"):
-    try:
-      gpg = gnupg.GPG()
-      import_result: gnupg.ImportResult = gpg.import_keys(
-        input_key, extra_args=None, passphrase=passphrase
-      )
-      print(f"Imported fingerprints: {import_result.fingerprints}")
-      return import_result.fingerprints[0]
-    except Exception as e:
-      raise ImportSigningKeyError(e)
-
-
-async def _add_signatures(
-  key_id: str, rpm_directory: Path, passphrase: str | None
-):
-  with logger.LogGroup("Signing packages"):
+  async def _add_signatures(self, rpm_directory: Path):
+    extra_passphrase_argument = ""
+    if self.key_passphrase is not None:
+      extra_passphrase_argument = f" --passphrase='{self.key_passphrase}'"
     try:
       process = ProcessStdStreamLogger(
         [
           "rpmsign",
           "--define",
-          f"_gpg_sign_cmd_extra_args --batch --yes --pinentry-mode loopback --passphrase='{passphrase}'",
-          f"--key-id={key_id}",
+          "_gpg_sign_cmd_extra_args --batch --yes --pinentry-mode loopback"
+          + extra_passphrase_argument,
+          f"--key-id={self.key_id}",
           "--addsign",
         ]
         + glob.glob(str(rpm_directory.absolute()) + "/**/*.rpm", recursive=True)
