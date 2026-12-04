@@ -26,7 +26,7 @@ class Action:
     except Exception as e:
       _handle_action_errors(e)
 
-  def __enter__(self) -> tuple[Path,"Inputs", "Outputs"]:
+  def __enter__(self) -> tuple[Path, "Inputs", "Outputs"]:
     return (self.workspace, self.inputs, self.outputs)
 
   def __exit__(
@@ -94,6 +94,10 @@ class Action:
     def __init__(self, action: "Action"):
       self.SPEC_FILE: str = self._get_input_or_error("spec_file")
       self.SOURCES_DIR: str | None = self._get_input("sources_dir")
+      self.GPG_SIGN_KEY: str | None = self._get_input("gpg_signing_armored_key")
+      self.GPG_KEY_PASSPHRASE: str | None = self._get_input(
+        "gpg_key_passphrase"
+      )
 
     def _get_input(self, input_key: str) -> str | None:
       input = os.getenv(self._ENV_INPUTS_PREFIX + input_key.upper())

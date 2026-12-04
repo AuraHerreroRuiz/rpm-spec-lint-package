@@ -26,6 +26,8 @@ You can look at [.github/workflows/test.yaml](https://github.com/AuraHerreroRuiz
 |7|BuildPackageError|There was an error in the package build process. Check your spec file.
 |8|Internal Error|An implementation error occurred, if possible report an issue.
 |9|Unexpected Error|Some unknown error occurred, if possible report an issue.
+|10|ImportSigningKeyError|Importing the key to sign packages failed. Key data should be armored. Also check passphrase.
+|11|SigningError|An error occurred while signing packages.
 
 ## Credits
 

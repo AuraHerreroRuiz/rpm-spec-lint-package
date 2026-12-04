@@ -1,14 +1,19 @@
-name: 'Package RPM'
-description: 'Build and package RPMs from spec file'
-author: 'Aura Herrero Ruiz'
+name: "Package RPM"
+description: "Build and package RPMs from spec file"
+author: "Aura Herrero Ruiz"
 
 inputs:
   spec_file:
-    description: 'Path of the spec file to build'
+    description: "Path of the spec file to build"
     required: true
   sources_dir:
     description: 'Path of files to copy to "SOURCES" on the rpmbuild directory'
     required: false
+  gpg_signing_armored_key:
+    description: "Private armored key for signing the RPM"
+  gpg_key_passphrase:
+    description: "Passphrase for the GPG key if any"
+
 outputs:
   rpm_directory_path:
     description: 'path to "RPMS" directory'
@@ -16,10 +21,9 @@ outputs:
     description: 'Path to "SRPMS" directory'
 
 runs:
-  using: 'docker'
-  image: 'Dockerfile'
+  using: "docker"
+  image: "Dockerfile"
 
 branding:
-  icon: 'package'
-  color: 'red'
-
+  icon: "package"
+  color: "red"
