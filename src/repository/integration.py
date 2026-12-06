@@ -50,6 +50,8 @@ class RPMRepo:
             raise PackageAlreadyExistsError(path, response)
           case _:
             raise UnknownServerResponseError(path, response)
+      else:
+        print(f'Package uploaded: {path.stem}')
 
     except Exception as e:
       raise RPMRepoConnectionError(e)
