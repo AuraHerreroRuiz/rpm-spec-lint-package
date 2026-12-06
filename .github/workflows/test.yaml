@@ -17,6 +17,9 @@ jobs:
           sources_dir: test/SOURCES
           gpg_signing_armored_key: ${{ secrets.PACKAGE_SIGNING_SECRET }}
           gpg_key_passphrase: ${{ secrets.PACKAGE_SIGNING_PASSPHRASE }}
+          package_upload_repository_url: https://${{ env.SERVER_FQDN }}/api/packages/${{ github.repository_owner }}/rpm/{GROUP}/upload
+          upload_repository_user: ${{ github.repository_owner }}
+          upload_repository_password: ${{ secrets.RUNNERS_PACKAGE_ACCESS }}
       - name: Upload test artifacts
         uses: actions/upload-artifact@v7
         with:

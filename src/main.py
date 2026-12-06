@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from action import action, logger
+from repository import RPMRepo
 from rpmkit.signer import Signer
 from rpmkit.spec import Specfile
 
@@ -31,3 +32,15 @@ if __name__ == "__main__":
         signer.sign_packages(outputs.rpm_directory)
       with logger.LogGroup("Singing source rpms"):
         signer.sign_packages(outputs.source_rpm_directory)
+
+    if inputs.PACKAGE_UPLOAD_REPOSITORY_URL is not None:
+      repository = RPMRepo(
+        inputs.PACKAGE_UPLOAD_REPOSITORY_URL,
+        inputs.UPLOAD_REPOSITORY_USER,
+        inputs.UPLOAD_REPOSITORY_PASSWORD,
+      )
+      with logger.LogGroup("Uploading rpms"):
+        repository.upload_packages(outputs.rpm_directory)
+      if inputs.UPLOAD_SRPMS:
+        with logger.LogGroup("Uploading Source RPMs"):
+          repository.upload_packages(outputs.source_rpm_directory)

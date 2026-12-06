@@ -98,6 +98,16 @@ class Action:
       self.GPG_KEY_PASSPHRASE: str | None = self._get_input(
         "gpg_key_passphrase"
       )
+      self.PACKAGE_UPLOAD_REPOSITORY_URL: str | None = self._get_input(
+        "package_upload_repository_url"
+      )
+      self.UPLOAD_REPOSITORY_USER: str | None = self._get_input(
+        "upload_repository_user"
+      )
+      self.UPLOAD_REPOSITORY_PASSWORD: str | None = self._get_input(
+        "upload_repository_password"
+      )
+      self.UPLOAD_SRPMS: bool = self._get_input("upload_source_rpms") == "true"
 
     def _get_input(self, input_key: str) -> str | None:
       input = os.getenv(self._ENV_INPUTS_PREFIX + input_key.upper())
