@@ -28,6 +28,7 @@ You can look at [.github/workflows/test.yaml](https://github.com/AuraHerreroRuiz
 |9|Unexpected Error|Some unknown error occurred, if possible report an issue.
 |10|ImportSigningKeyError|Importing the key to sign packages failed. Key data should be armored. Also check passphrase.
 |11|SigningError|An error occurred while signing packages.
+|12|HTTPError|Error occurred uploading packages to a repository.
 
 ## Credits
 
