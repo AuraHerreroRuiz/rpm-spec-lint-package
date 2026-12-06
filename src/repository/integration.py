@@ -27,7 +27,7 @@ class RPMRepo:
   def _add_package_group_to_url(self, url: str) -> str:
     try:
       dist_macro_result, _ = process.run(["rpmbuild", "--eval", "%{?dist}"])
-      dist = dist_macro_result.replace(".", "")
+      dist = dist_macro_result.replace(".", "").strip()
       return url.replace(GROUP_REPLACE_MAGIC_STRING, dist)
     except Exception as e:
       raise InternalError(
