@@ -51,8 +51,9 @@ class RPMRepo:
           case _:
             raise UnknownServerResponseError(path, response)
       else:
-        print(f'Package uploaded: {path.stem}')
-
+        print(f"Package uploaded: {path.stem}")
+    except HTTPError as e:
+      raise e
     except Exception as e:
       raise RPMRepoConnectionError(e)
 
