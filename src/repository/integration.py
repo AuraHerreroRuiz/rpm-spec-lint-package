@@ -19,7 +19,9 @@ class RPMRepo:
     self.upload_url: str = self._parse_url(upload_url)
     self.repoCredentials = None
     if user is not None and password_token is not None:
-      self.repoCredentials: HTTPBasicAuth | None = self.repoCredentials
+      self.repoCredentials: HTTPBasicAuth | None = HTTPBasicAuth(
+        username=user, password=password_token
+      )
 
   def _parse_url(self, url: str) -> str:
     return self._add_package_group_to_url(url)
