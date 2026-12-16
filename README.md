@@ -6,9 +6,17 @@ It downloads sources as specified, and can also copy from an input directory.
 
 ## Package Distribution
 
-Packages are built against "fedora:latest". This can be changed in the dockerfile.
+Packages are built against "fedora:45". This can be changed in the dockerfile.
 
 There is currently no support for other versions, if there is a need feel free to open an issue.
+
+## Features
+
+- Automatic fetching of sources from the SPEC file.
+- Linting and verification of the spec files.
+- Sources can be provided manually through another action in the workflow.
+- RPM Package signing support.
+- Publishing packages to an online repository such as [Gitea's RPM repostiory](https://docs.gitea.com/usage/packages/rpm/).
 
 ## Usage
 
