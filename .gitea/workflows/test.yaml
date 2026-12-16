@@ -15,10 +15,8 @@ jobs:
         with:
           spec_file: test/test.spec
           sources_dir: test/SOURCES
-      - name: Upload test artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-built-package
-          path: |
-            ${{steps.build.outputs.rpm_directory_path}}
-            ${{steps.build.outputs.source_rpm_directory_path}}
+          gpg_signing_armored_key: ${{ secrets.RPM_SIGNING_KEY }}
+          gpg_key_passphrase: ${{ secrets.RPM_SIGNING_PASSPHRASE }}
+          package_upload_repository_url: ${{ gitea.server_url }}/api/packages/${{ github.repository_owner }}/rpm/{GROUP}/upload
+          upload_repository_user: ${{ github.repository_owner }}
+          upload_repository_password: ${{ secrets.RUNNERS_PACKAGE_ACCESS }}

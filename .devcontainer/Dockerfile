@@ -13,6 +13,6 @@ RUN dnf config-manager addrepo --from-repofile=https://negativo17.org/repos/fedo
 # Development
 RUN dnf install -y ruff git moby-engine docker-cli iptables-nft
 # Python binding
-RUN dnf install -y rpm-build rpmdevtools rpmlint python3-dnf python3-libdnf5 dnf5-plugins
+RUN dnf install -y rpm-build rpm-sign rpmdevtools rpmlint python3-dnf python3-libdnf5 dnf5-plugins python3-gnupg python3-requests
 
 USER $USERNAME

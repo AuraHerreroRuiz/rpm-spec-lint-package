@@ -15,17 +15,21 @@ There is currently no support for other versions, if there is a need feel free t
 You can look at [.github/workflows/test.yaml](https://github.com/AuraHerreroRuiz/rpm-spec-lint-package/blob/main/.github/workflows/test.yaml) for example usage.
 
 ### Exit codes
+
 |Code|Error Name|Cause|
 |:----:|:----------:|:-----|
-|1|ActionEnvironmentInvalidError|The expected action environment variable is invalid. Please check your workflow configuration and runner.
+|1|ActionEnvironmentInvalidError|The expected action environment variable is invalid. Please check your workflow configuration and runner.|
 |2|UndefinedInputError|One of the action inputs is missing. Check your workflow configuration.|
 |3|FatalLintsError|Your spec file has one or more fatal lints. Use rpmlint or read the logs to correct the issue.|
 |4|PathInvalidError|One of the paths specified is nor valid.|
-|5|InstallBuildDependenciesError|There was an error installing build dependencies. Check your spec file.
-|6|FetchBuildSourcesError|There was an error installing build dependencies. Check your spec file.
-|7|BuildPackageError|There was an error in the package build process. Check your spec file.
-|8|Internal Error|An implementation error occurred, if possible report an issue.
-|9|Unexpected Error|Some unknown error occurred, if possible report an issue.
+|5|InstallBuildDependenciesError|There was an error installing build dependencies. Check your spec file.|
+|6|FetchBuildSourcesError|There was an error installing build dependencies. Check your spec file.|
+|7|BuildPackageError|There was an error in the package build process. Check your spec file.|
+|8|Internal Error|An implementation error occurred, if possible report an issue.|
+|9|Unexpected Error|Some unknown error occurred, if possible report an issue.|
+|10|ImportSigningKeyError|Importing the key to sign packages failed. Key data should be armored. Also check passphrase.|
+|11|SigningError|An error occurred while signing packages.|
+|12|HTTPError|Error occurred uploading packages to a repository.|
 
 ## Credits
 
